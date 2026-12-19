@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Games</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <div class="barra-superior">
+    <span><i class="bi bi-truck"></i> Envíos a todo Cochabamba</span>
+    <a href="admin.html"><i class="bi bi-person-lock"></i> Administrador</a>
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <button class="boton-menu" onclick="alternarMenu()" aria-label="Menú"><i class="bi bi-list"></i></button>
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="Games"></a>
+      <form class="buscador" onsubmit="buscarDesdeCabecera(event)">
+        <i class="bi bi-search"></i>
+        <input type="search" id="buscadorCabecera" placeholder="Buscar juegos, consolas, amiibos...">
+      </form>
+      <button class="boton-carrito" onclick="abrirCarrito()" aria-label="Carrito">
+        <i class="bi bi-cart3"></i>
+        <span id="contadorCarrito" class="contador">0</span>
+      </button>
+    </div>
+    <nav class="nav-categorias" id="navCategorias">
+      <div class="contenedor">
+        <a href="catalogo.html">Todo</a>
+        <a href="catalogo.html?categoria=Consolas">Consolas</a>
+        <a href="catalogo.html?categoria=Videojuegos">Videojuegos</a>
+        <a href="catalogo.html?categoria=Controles">Controles</a>
+        <a href="catalogo.html?categoria=Accesorios">Accesorios</a>
+        <a href="catalogo.html?categoria=Juguetes">Juguetes</a>
+        <a href="catalogo.html?categoria=Amiibos">Amiibos</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-catalogo">
+      <h1 id="tituloCatalogo">Catálogo</h1>
+      <p id="cantidadResultados"></p>
+    </div>
+
+    <div class="catalogo">
+      <aside class="filtros" id="filtros">
+        <div class="filtro">
+          <h4>Buscar</h4>
+          <input type="search" id="buscador" placeholder="Nombre del producto" oninput="aplicarFiltros()">
+        </div>
+        <div class="filtro">
+          <h4>Categoría</h4>
+          <div class="opciones" id="filtroCategoria"></div>
+        </div>
+        <div class="filtro">
+          <h4>Plataforma</h4>
+          <div class="opciones" id="filtroPlataforma"></div>
+        </div>
+        <div class="filtro">
+          <h4>Precio máximo: <span id="textoPrecio"></span></h4>
+          <input type="range" id="precioMaximo" min="50" max="10000" step="50" value="10000" oninput="aplicarFiltros()">
+        </div>
+        <div class="filtro">
+          <label class="check"><input type="checkbox" id="soloDisponibles" onchange="aplicarFiltros()"> Solo disponibles</label>
+        </div>
+        <button class="boton boton-borde" onclick="limpiarFiltros()">Limpiar filtros</button>
+      </aside>
+
+      <section>
+        <div class="barra-orden">
+          <button class="boton boton-borde boton-filtros" onclick="document.getElementById('filtros').classList.toggle('abierto')"><i class="bi bi-sliders"></i> Filtros</button>
+          <select id="orden" onchange="aplicarFiltros()">
+            <option value="destacados">Destacados</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+            <option value="nombre">Nombre: A - Z</option>
+          </select>
+        </div>
+        <div class="grilla" id="grilla"></div>
+        <p class="sin-resultados" id="sinResultados"><i class="bi bi-search"></i><br>No encontramos productos con esos filtros.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-columnas">
+      <div>
+        <img src="img/logo.svg" alt="Games" class="pie-logo">
+        <p>Tu tienda de videojuegos en Cochabamba: Nintendo y PlayStation en un solo lugar.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="catalogo.html?categoria=Consolas">Consolas</a>
+        <a href="catalogo.html?categoria=Videojuegos">Videojuegos</a>
+        <a href="catalogo.html?categoria=Amiibos">Amiibos</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#">Envíos</a>
+        <a href="#">Garantía</a>
+        <a href="admin.html">Administrador</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><i class="bi bi-geo-alt"></i> Cochabamba, Bolivia</p>
+        <p><i class="bi bi-envelope"></i> contacto@games.bo</p>
+        <div class="redes">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="pie-final">© 2026 Games. Proyecto académico.</p>
+    <details class="creditos">
+      <summary>Créditos de imágenes</summary>
+      <div class="contenedor">
+        <p>Fotos de productos tomadas de Wikimedia Commons. Se recortaron, se redujeron de tamaño y se les quitó el fondo. Las imágenes de los amiibos provienen de la <a href="https://www.amiiboapi.org/" target="_blank" rel="noopener">AmiiboAPI</a>. Las portadas de los videojuegos son diseños propios de la tienda.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_console_in_handheld_mode.png" target="_blank" rel="noopener">Nintendo Switch 2</a>: AOMAF2024, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-OLED-Docked.png" target="_blank" rel="noopener">Nintendo Switch OLED</a>: PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:NintendoSwitchLiteConsole.png" target="_blank" rel="noopener">Nintendo Switch Lite</a>: BugWarp, TwinTurbo, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:New-3DS-XL-Black-Transparent-Fixed.png" target="_blank" rel="noopener">New Nintendo 3DS XL</a>: Ejay, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background_(cropped).png" target="_blank" rel="noopener">PlayStation 5</a>: Soberian, Osh33m, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png" target="_blank" rel="noopener">PlayStation 4</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:PlayStation-Vita-1101-FL.png" target="_blank" rel="noopener">PlayStation Vita</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:PSP-3000-Model.png" target="_blank" rel="noopener">PSP 3000</a>: Matt D. (Truflip99), <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_Joy-Con_2_Blue_and_Orange_(transparent_background).png" target="_blank" rel="noopener">Joy-Con 2</a>: Crisco 1492, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_Joy-Con_Controllers.png" target="_blank" rel="noopener">Joy-Con</a>: Owen1962, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg" target="_blank" rel="noopener">Control Pro</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Super_Smash_Bros_Ultimate_GameCube_Controller_(Transparent)_01.png" target="_blank" rel="noopener">Control GameCube</a>: Monathephantom, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png" target="_blank" rel="noopener">DualSense</a>: Alex Cochrane, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sony-PlayStation-4-PS4-DualShock-4.png" target="_blank" rel="noopener">DualShock 4</a>: Evan-Amos, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wiimote.png" target="_blank" rel="noopener">Wii Remote</a>: Greyson Orlando, Alphathon, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-JoyCon-Grip-Chargeable-01.jpg" target="_blank" rel="noopener">Grip de carga</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sony-PlayStation-Move-Controller.png" target="_blank" rel="noopener">PlayStation Move</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sony-PlayStation-4-Camera-Mk1.jpg" target="_blank" rel="noopener">Cámara PlayStation</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sony-PlayStation-4-PSVR-Headset-Mk1-FL.jpg" target="_blank" rel="noopener">PlayStation VR</a>: Evan-Amos, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wii-Wheel.png" target="_blank" rel="noopener">Wii Wheel</a>: Evan-Amos, Gunnar.offel, Dominio público</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mario_Bros._-_Game%26Watch_-_Nintendo.jpg" target="_blank" rel="noopener">Game &amp; Watch</a>: Xabi Vazquez, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a></li>
+        </ul>
+      </div>
+    </details>
+  </footer>
+
+  <div class="fondo" id="fondoCarrito" onclick="cerrarCarrito()"></div>
+  <aside class="carrito" id="carrito">
+    <div class="carrito-cabecera">
+      <h3>Tu carrito</h3>
+      <button onclick="cerrarCarrito()" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="carrito-lista" id="listaCarrito"></div>
+    <div class="carrito-pie">
+      <p>Total <strong id="totalCarrito">Bs. 0.00</strong></p>
+      <button class="boton boton-verde" onclick="finalizarCompra()">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="modalDetalle" onclick="if (event.target === this) cerrarDetalle()">
+    <div class="modal-caja">
+      <button class="modal-cerrar" onclick="cerrarDetalle()" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+      <div class="detalle" id="contenidoDetalle"></div>
+    </div>
+  </div>
+
+  <div class="mensaje" id="mensaje"></div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

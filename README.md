@@ -28,3 +28,18 @@ Sitio web responsivo de una tienda de videojuegos con productos de Nintendo y Pl
 ## Acceso de administrador
 
 - Contraseña: `admin`
+
+## Estructura
+
+```
+index.html
+catalogo.html
+admin.html
+css/estilos.css
+js/datos.js
+js/tienda.js
+js/inicio.js
+js/catalogo.js
+js/admin.js
+img/
+```
